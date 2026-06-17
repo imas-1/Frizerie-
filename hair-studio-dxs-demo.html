@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair Studio DxS Inc – Frizerie Iași</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#C9A84C;--gl:#E2C06E;--bg:#080808;--bg2:#111;--bg3:#181818;--txt:#F0EDE8;--mut:#888}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#111}::-webkit-scrollbar-thumb{background:#C9A84C44;border-radius:3px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(8,8,8,0.93);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.1)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--g);cursor:pointer;letter-spacing:.05em;text-decoration:none}
+.nav-logo span{color:var(--txt);font-style:italic}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:color .2s}
+.nav-links a:hover{color:var(--g)}
+.nav-cta{background:var(--g);color:#000;border:none;padding:.5rem 1.2rem;border-radius:2px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;font-family:'Inter',sans-serif}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--bg);padding-top:5rem}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:60px 60px}
+.hero-glow{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,.12) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;max-width:860px;animation:fadeUp .7s ease both}
+.eyebrow{display:inline-flex;align-items:center;gap:.7rem;color:var(--g);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.8rem}
+.eyebrow::before,.eyebrow::after{content:'';display:block;width:40px;height:1px;background:var(--g)}
+h1.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:900;line-height:.95;letter-spacing:-.02em;color:var(--txt);margin-bottom:1rem}
+h1.hero-title .gold{color:var(--g);font-style:italic}
+.hero-sub{color:var(--mut);font-size:1rem;font-weight:300;letter-spacing:.05em;margin-bottom:2.5rem;line-height:1.6}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--g);color:#000;border:none;padding:.9rem 2.2rem;border-radius:2px;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.btn-primary:hover{background:var(--gl);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--g);border:1px solid rgba(201,168,76,.5);padding:.9rem 2.2rem;border-radius:2px;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.btn-outline:hover{border-color:var(--g);background:rgba(201,168,76,.1)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;padding-top:3rem;border-top:1px solid rgba(201,168,76,.15)}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--g)}
+.stat-label{font-size:.7rem;color:var(--mut);letter-spacing:.12em;text-transform:uppercase;margin-top:.2rem}
+section{padding:6rem 3rem}
+.section-label{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--g);margin-bottom:.6rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--txt);margin-bottom:1rem}
+.section-sub{color:var(--mut);font-size:.9rem;line-height:1.7;max-width:480px;margin-bottom:3rem}
+#servicii{background:var(--bg2)}
+.servicii-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px;border:1.5px solid rgba(201,168,76,.12)}
+.serviciu-card{background:var(--bg3);padding:1.8rem 2rem 2rem;border-left:2px solid transparent;transition:all .2s;cursor:default}
+.serviciu-card:hover{background:#1e1e1e;border-left-color:var(--g)}
+.serviciu-icon{font-size:1.4rem;margin-bottom:.8rem}
+.serviciu-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--txt);margin-bottom:.4rem}
+.serviciu-desc{font-size:.8rem;color:var(--mut);line-height:1.6;margin-bottom:1rem}
+.serviciu-pret{font-size:.9rem;font-weight:600;color:var(--g)}
+.divider{display:flex;align-items:center;gap:1.5rem;padding:1.5rem 3rem;color:rgba(201,168,76,.3);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent)}
+#program{background:var(--bg)}
+.program-table{max-width:560px}
+.program-row{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.9rem}
+.program-row:last-child{border-bottom:none}
+.program-zi{color:var(--mut)}
+.program-ora{color:var(--txt);font-weight:500}
+.program-ora.inchis{color:rgba(201,168,76,.5)}
+.contact-block{max-width:560px;margin-top:4rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem}
+.contact-icon{width:38px;height:38px;border-radius:50%;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.contact-text-main{font-size:.9rem;color:var(--txt)}
+.contact-text-sub{font-size:.78rem;color:var(--mut);margin-top:.1rem}
+#recenzii{background:var(--bg2)}
+.rating-hero{display:flex;align-items:center;gap:2rem;padding:2rem;background:var(--bg3);border:1px solid rgba(201,168,76,.15);border-radius:2px;margin-bottom:2rem}
+.rating-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;color:var(--g);line-height:1}
+.rating-stars{color:var(--g);font-size:1.2rem;letter-spacing:.1em}
+.rating-count{font-size:.82rem;color:var(--mut);margin-top:.3rem}
+.rating-badge{margin-top:.5rem;font-size:.78rem;color:var(--g);letter-spacing:.1em}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.review-card{background:var(--bg3);border:1px solid rgba(201,168,76,.08);padding:1.6rem;border-radius:2px;transition:border-color .2s}
+.review-card:hover{border-color:rgba(201,168,76,.25)}
+.review-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.review-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:#000;flex-shrink:0}
+.review-name{font-size:.88rem;font-weight:600;color:var(--txt)}
+.review-stars{font-size:.75rem;color:var(--g)}
+.review-date{font-size:.73rem;color:var(--mut)}
+.review-text{font-size:.84rem;color:var(--mut);line-height:1.65;font-style:italic}
+.suna-bar{background:var(--bg2);padding:3rem;text-align:center;border-top:1px solid rgba(201,168,76,.1);border-bottom:1px solid rgba(201,168,76,.1)}
+.suna-sub{color:var(--mut);font-size:.85rem;margin-bottom:1rem;letter-spacing:.05em}
+.suna-btn{display:inline-flex;align-items:center;gap:.7rem;background:var(--g);color:#000;padding:1rem 2.5rem;border-radius:2px;font-size:.95rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .2s}
+.suna-btn:hover{background:var(--gl);transform:translateY(-2px)}
+#programare{background:var(--bg);text-align:center}
+.booking-box{max-width:520px;margin:0 auto;background:var(--bg3);border:1px solid rgba(201,168,76,.2);padding:2.5rem;border-radius:2px;text-align:left}
+.form-label{display:block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:.4rem}
+.form-input,.form-select{width:100%;padding:.8rem 1rem;background:var(--bg2);border:1px solid rgba(201,168,76,.15);border-radius:2px;color:var(--txt);font-family:'Inter',sans-serif;font-size:.88rem;outline:none;color-scheme:dark;transition:border-color .2s;appearance:none}
+.form-input:focus,.form-select:focus{border-color:var(--g)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{margin-bottom:1rem}
+.btn-book{width:100%;padding:1rem;background:var(--g);color:#000;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;transition:all .2s;margin-top:.5rem}
+.btn-book:hover{background:var(--gl);transform:translateY(-2px)}
+.btn-book:disabled{background:#8a7030;cursor:not-allowed;transform:none}
+footer{background:var(--bg2);border-top:1px solid rgba(201,168,76,.12);padding:3rem 3rem 2rem}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;margin-bottom:2rem}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--g);margin-bottom:.7rem}
+.footer-desc{font-size:.82rem;color:var(--mut);line-height:1.7;max-width:260px}
+.footer-fb{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;color:var(--g);font-size:.78rem;text-decoration:none;border:1px solid rgba(201,168,76,.3);padding:.4rem .8rem;border-radius:2px}
+.footer-col-title{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:1rem}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:.6rem}
+.footer-links a{color:var(--mut);text-decoration:none;font-size:.85rem;cursor:pointer;transition:color .2s}
+.footer-links a:hover{color:var(--g)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut)}
+#toast{position:fixed;bottom:2rem;right:2rem;z-index:999;padding:1rem 1.5rem;border-radius:2px;font-size:.85rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,.5);transform:translateY(80px);opacity:0;transition:all .3s;pointer-events:none}
+#toast.show{transform:translateY(0);opacity:1}
+#modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.85);align-items:center;justify-content:center}
+#modal.open{display:flex}
+.modal-box{background:#181818;border:1px solid rgba(201,168,76,.3);padding:2.5rem;max-width:400px;width:90%;text-align:center;border-radius:2px;animation:slideIn .3s ease}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  section{padding:4rem 1.5rem}
+  .hero-stats{gap:1.5rem}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center}
+  .divider{padding:1.5rem}
+  .booking-box{padding:1.5rem}
+}
+select option{background:#181818;color:#F0EDE8}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">DxS <span>Studio</span></a>
+  <ul class="nav-links">
+    <li><a onclick="go('servicii')">Servicii</a></li>
+    <li><a onclick="go('program')">Program</a></li>
+    <li><a onclick="go('recenzii')">Recenzii</a></li>
+    <li><a onclick="go('programare')">Contact</a></li>
+  </ul>
+  <a class="nav-cta" onclick="go('programare')">Programare</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Frizerie Premium · Iași</div>
+    <h1 class="hero-title">Hair Studio<br><span class="gold">DxS Inc</span></h1>
+    <p class="hero-sub">
+      Arta tunsului și bărbieritului redefinită de <em style="color:var(--g)">Silviu</em> și echipa DxS.<br>
+      Reprezentanți oficiali <strong style="color:var(--txt)">Kyana · Londa · Wells</strong> în Iași.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="go('programare')">Fă o programare</button>
+      <button class="btn-outline" onclick="go('servicii')">Vezi servicii</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">4.96</div><div class="stat-label">Rating mediu</div></div>
+      <div><div class="stat-num">717+</div><div class="stat-label">Recenzii verificate</div></div>
+      <div><div class="stat-num">Top 14</div><div class="stat-label">Saloane în România</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicii">
+  <div class="section-label">Ce oferim</div>
+  <h2 class="section-title">Servicii</h2>
+  <p class="section-sub">De la tuns clasic la bărbierit cu lamă și tratamente profesionale — totul sub un singur acoperiș.</p>
+  <div class="servicii-grid">
+    <div class="serviciu-card"><div class="serviciu-icon">✂️</div><div class="serviciu-name">Bărbierit clasic</div><div class="serviciu-desc">Bărbierit tradițional cu prosop cald, spumă și lame profesionale.</div><div class="serviciu-pret">de la 40 lei</div></div>
+    <div class="serviciu-card"><div class="serviciu-icon">🪒</div><div class="serviciu-name">Bărbierit cu lamă</div><div class="serviciu-desc">Tehnica lamei drepte pentru un ras impecabil și piele fină.</div><div class="serviciu-pret">de la 60 lei</div></div>
+    <div class="serviciu-card"><div class="serviciu-icon">💇</div><div class="serviciu-name">Tuns & stilizare</div><div class="serviciu-desc">Tuns modern adaptat la forma feței, cu finisaj și produse de styling.</div><div class="serviciu-pret">de la 50 lei</div></div>
+    <div class="serviciu-card"><div class="serviciu-icon">🕯️</div><div class="serviciu-name">Epilat cu ceară</div><div class="serviciu-desc">Îndepărtarea firelor de păr nedorite cu ceară caldă profesională.</div><div class="serviciu-pret">de la 30 lei</div></div>
+    <div class="serviciu-card"><div class="serviciu-icon">🧴</div><div class="serviciu-name">Tratamente păr</div><div class="serviciu-desc">Hidratare, keratină și tratamente de îngrijire pentru păr sănătos.</div><div class="serviciu-pret">de la 80 lei</div></div>
+    <div class="serviciu-card"><div class="serviciu-icon">✨</div><div class="serviciu-name">Ras pe cap</div><div class="serviciu-desc">Ras complet al capului cu lamă, prosop cald și after-shave.</div><div class="serviciu-pret">de la 45 lei</div></div>
+    <div class="serviciu-card"><div class="serviciu-icon">💎</div><div class="serviciu-name">Extensii de păr</div><div class="serviciu-desc">Extensii naturale, aplicare și întreținere pentru volumul dorit.</div><div class="serviciu-pret">la cerere</div></div>
+    <div class="serviciu-card"><div class="serviciu-icon">🌿</div><div class="serviciu-name">Keratină profesională</div><div class="serviciu-desc">Tratament de netezire cu keratină, produse Kyana & Londa.</div><div class="serviciu-pret">la cerere</div></div>
+    <div class="serviciu-card"><div class="serviciu-icon">👑</div><div class="serviciu-name">Pachet complet</div><div class="serviciu-desc">Tuns + bărbierit + tratament — experiența completă DxS.</div><div class="serviciu-pret">de la 120 lei</div></div>
+  </div>
+</section>
+
+<div class="divider">✦ Rond Târgu Cucu, Iași ✦</div>
+
+<section id="program">
+  <div class="section-label">Când ne găsești</div>
+  <h2 class="section-title">Program de lucru</h2>
+  <div class="program-table">
+    <div class="program-row"><span class="program-zi">Luni</span><span class="program-ora">11:00 – 19:00</span></div>
+    <div class="program-row"><span class="program-zi">Marți</span><span class="program-ora">11:00 – 19:00</span></div>
+    <div class="program-row"><span class="program-zi">Miercuri</span><span class="program-ora">11:00 – 19:00</span></div>
+    <div class="program-row"><span class="program-zi">Joi</span><span class="program-ora">11:00 – 19:00</span></div>
+    <div class="program-row"><span class="program-zi">Vineri</span><span class="program-ora">11:00 – 19:00</span></div>
+    <div class="program-row"><span class="program-zi">Sâmbătă</span><span class="program-ora">09:00 – 16:00</span></div>
+    <div class="program-row"><span class="program-zi">Duminică</span><span class="program-ora inchis">Închis</span></div>
+  </div>
+  <div class="contact-block">
+    <div class="section-label" style="margin-top:0">Date de contact</div>
+    <h2 class="section-title">Găsește-ne</h2>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div><div class="contact-text-main">Rond Târgu Cucu, poziția 10</div><div class="contact-text-sub">700259 Iași, România</div></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div><div class="contact-text-main">0747 533 806</div><div class="contact-text-sub">Disponibil în orele de program</div></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">⭐</div>
+      <div><div class="contact-text-main">4.96 / 5.0 · Top 14 România</div><div class="contact-text-sub">717+ recenzii (Google & Cylex)</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="recenzii">
+  <div class="section-label">Ce spun clienții</div>
+  <h2 class="section-title">Recenzii</h2>
+  <div class="rating-hero">
+    <div class="rating-num">4.96</div>
+    <div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">717+ recenzii verificate (Google & Cylex)</div>
+      <div class="rating-badge">🏆 Top 14 Saloane din România</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#C9A84C,#8B6914)">AM</div>
+        <div><div class="review-name">Alexandru M.</div><div class="review-stars">★★★★★</div><div class="review-date">acum 2 săptămâni</div></div>
+      </div>
+      <div class="review-text">"Silviu este extraordinar! Tunsorea a ieșit impecabil, exact cum am cerut. Revin de ani de zile și nu m-a dezamăgit niciodată."</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#8B4C8C,#4A1A4A)">IP</div>
+        <div><div class="review-name">Ionuț P.</div><div class="review-stars">★★★★★</div><div class="review-date">acum 1 lună</div></div>
+      </div>
+      <div class="review-text">"Atmosferă plăcută, personal prietenos și prețuri accesibile. Bărbieritul cu lamă a fost o experiență de neuitat. Recomand cu toată încrederea!"</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#2A6B4C,#0A2A1A)">RC</div>
+        <div><div class="review-name">Răzvan C.</div><div class="review-stars">★★★★★</div><div class="review-date">acum 3 săptămâni</div></div>
+      </div>
+      <div class="review-text">"Tratamentul de keratină a fost fantastic. Produse de calitate, Silviu știe exact ce face. Cel mai bun salon din Iași fără discuție!"</div>
+    </div>
+  </div>
+</section>
+
+<div class="suna-bar">
+  <p class="suna-sub">Preferi să vorbești direct cu noi?</p>
+  <a class="suna-btn" href="tel:+40747533806">📞 Sună acum</a>
+</div>
+
+<section id="programare">
+  <div class="section-label">Rezervă acum</div>
+  <h2 class="section-title">Fă o programare</h2>
+  <p style="color:var(--mut);font-size:.9rem;margin-bottom:2rem">Completează formularul — vei primi confirmare pe WhatsApp.</p>
+  <div class="booking-box">
+    <div class="form-row">
+      <div><label class="form-label">Prenume</label><input class="form-input" id="f-name" type="text" placeholder="Andrei"></div>
+      <div><label class="form-label">Telefon</label><input class="form-input" id="f-tel" type="tel" placeholder="07xx xxx xxx"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Serviciu dorit</label>
+      <select class="form-select" id="f-serviciu">
+        <option value="">Selectează un serviciu...</option>
+        <option>Bărbierit clasic</option>
+        <option>Bărbierit cu lamă</option>
+        <option>Tuns & stilizare</option>
+        <option>Epilat cu ceară</option>
+        <option>Tratamente păr</option>
+        <option>Ras pe cap</option>
+        <option>Extensii de păr</option>
+        <option>Keratină profesională</option>
+        <option>Pachet complet</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div><label class="form-label">Data</label><input class="form-input" id="f-data" type="date"></div>
+      <div>
+        <label class="form-label">Ora</label>
+        <select class="form-select" id="f-ora">
+          <option value="">Selectează...</option>
+          <option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option>
+          <option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option>
+          <option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option>
+          <option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-book" id="btn-book" onclick="trimite()">Trimite cererea ✦</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Hair Studio DxS Inc</div>
+      <p class="footer-desc">Frizerie & coafură premium în inima Iașiului. Reprezentanți oficiali Kyana · Londa · Wells.</p>
+      <a class="footer-fb" href="https://www.facebook.com/silviu.dxs/" target="_blank">📘 Facebook · 10.9K urmăritori</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigare</div>
+      <ul class="footer-links">
+        <li><a onclick="go('servicii')">Servicii</a></li>
+        <li><a onclick="go('program')">Program</a></li>
+        <li><a onclick="go('recenzii')">Recenzii</a></li>
+        <li><a onclick="go('programare')">Programare</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+40747533806">0747 533 806</a></li>
+        <li><a>Rond Târgu Cucu 10</a></li>
+        <li><a>700259 Iași</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Hair Studio DxS Inc. Toate drepturile rezervate.</span>
+    <span>Iași, România</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<div id="modal">
+  <div class="modal-box">
+    <div style="font-size:2.5rem;margin-bottom:1rem">⚠️</div>
+    <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--g);margin-bottom:.8rem">Oră ocupată</div>
+    <div id="modal-msg" style="color:var(--mut);font-size:.9rem;line-height:1.6;margin-bottom:1.8rem"></div>
+    <button class="btn-primary" onclick="closeModal()">Alege altă oră</button>
+  </div>
+</div>
+
+<script>
+  const WA = '40747533806';
+  document.getElementById('f-data').min = new Date().toISOString().split('T')[0];
+
+  function go(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+
+  function fmtDate(d){ const [y,m,z]=d.split('-'); return z+'.'+m+'.'+y; }
+
+  function showToast(msg,type){
+    const t=document.getElementById('toast');
+    t.textContent=msg;
+    t.style.background=type==='err'?'#c0392b':'#C9A84C';
+    t.style.color=type==='err'?'#fff':'#000';
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),4000);
+  }
+
+  function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+
+  function getBookings(){
+    try{ return JSON.parse(localStorage.getItem('dxs_bookings')||'{}'); }catch{ return {}; }
+  }
+  function saveBooking(key,data){
+    const all=getBookings(); all[key]=data;
+    localStorage.setItem('dxs_bookings',JSON.stringify(all));
+  }
+
+  function trimite(){
+    const name=document.getElementById('f-name').value.trim();
+    const tel=document.getElementById('f-tel').value.trim();
+    const serviciu=document.getElementById('f-serviciu').value;
+    const data=document.getElementById('f-data').value;
+    const ora=document.getElementById('f-ora').value;
+
+    if(!name||!tel||!serviciu||!data||!ora){
+      showToast('Te rugăm să completezi toate câmpurile.','err');
+      return;
+    }
+
+    const key=data+'_'+ora.replace(':','h');
+    const bookings=getBookings();
+
+    if(bookings[key]){
+      document.getElementById('modal-msg').textContent='Ora '+ora+' pe data de '+fmtDate(data)+' este deja rezervată. Te rugăm să alegi o altă oră disponibilă.';
+      document.getElementById('modal').classList.add('open');
+      return;
+    }
+
+    saveBooking(key,{name,tel,serviciu,data,ora,ts:Date.now()});
+
+    const msg=encodeURIComponent(
+      '🗓️ *Programare nouă - Hair Studio DxS*\n\n'+
+      '👤 Nume: '+name+'\n📞 Telefon: '+tel+'\n✂️ Serviciu: '+serviciu+
+      '\n📅 Data: '+fmtDate(data)+'\n🕐 Ora: '+ora+'\n\n_Trimis automat de pe website_'
+    );
+    window.location.href='https://wa.me/'+WA+'?text='+msg;
+
+    showToast('✓ Programare trimisă! WhatsApp s-a deschis.');
+    document.getElementById('f-name').value='';
+    document.getElementById('f-tel').value='';
+    document.getElementById('f-serviciu').value='';
+    document.getElementById('f-data').value='';
+    document.getElementById('f-ora').value='';
+  }
+</script>
+</body>
+</html>
